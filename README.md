@@ -1,7 +1,11 @@
+
 # hiraNurKocyigit_2521310045_TalibTasli_2521310039
 
+Hira Nur Koçyiğit 2521310045 - Talib Taşlı 2521310039
+Kullanılan API: Google Gemini Flash
+
 1-) Github'da proje için repository oluşturuldu. İçerisine README.md, requirements.txt ve .gitignore dosyaları
-eklenip taslak oluşturuldu. .env dosyasıın içerisine api key koyuldu.
+eklenip taslak oluşturuldu. .env dosyasıın içerisine  api key koyuldu.
 Api Key'in github'da görünmemesi için .gitignore içine .env yazıldı. 
 
 2-) Kali Linux ve Github, Linux da terminale yazdığımız şu adımlar ile
@@ -37,9 +41,10 @@ Proje tamamlandığında tüm bulguları (Nmap sonuçları, Aktif Cihaz keşfi v
  
 7-) tarayici.py dosyasındaki kodlar,ayrı py dosyalarına aktarıldı.
 
-main.py: main.py: Programın ana giriş noktasıdır. Kullanıcıdan IP/Ağ bilgilerini alır, diğer modülleri sırasıyla çalıştırır ve sonuçları birleştirerek HTML raporu oluşturur.
+main.py: Programın ana giriş noktasıdır. "sudo python3 main.py" ile çalıştırılır.  Kullanıcıdan IP/Ağ bilgilerini alır, diğer modülleri sırasıyla çalıştırır ve sonuçları birleştirerek HTML raporu oluşturur.
 m1.py: Nmap ile hedef IP üzerinde SYN taraması yapar. 
 m4.py: yerel ağda (Subnet) ping taraması yaparak aktif cihazları, MAC adreslerini ve üretici bilgilerini listeler.
+guvenlik_raporu.html: Tüm bulguları içeren bir HTML raporu ekrana getirir. (firefox guvenlik_raporu.html komutu ile çalıştırılır.)
 
 
 

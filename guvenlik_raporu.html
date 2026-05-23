@@ -18,7 +18,7 @@
     </head>
     <body>
         <h1>Ağ Güvenlik Tarama Raporu</h1>
-        <div class="zaman-etiketi">Oluşturulma Tarihi: 09-05-2026 14:45:58</div>
+        <div class="zaman-etiketi">Oluşturulma Tarihi: 23-05-2026 09:43:25</div>
 
         <h2>Modül 1: Açık Portlar ve Servisler</h2>
         <table>
@@ -49,7 +49,7 @@
             <tr><th>IP Adresi</th><th>MAC Adresi</th><th>Cihaz Üreticisi</th></tr>
     <tr><td>192.168.17.1</td><td>00:50:56:C0:00:08</td><td>VMware</td></tr>
 <tr><td>192.168.17.2</td><td>00:50:56:E5:76:67</td><td>VMware</td></tr>
-<tr><td>192.168.17.129</td><td>00:0C:29:EF:DD:5C</td><td>VMware</td></tr>
+<tr><td>192.168.17.130</td><td>00:0C:29:00:A6:F0</td><td>VMware</td></tr>
 <tr><td>192.168.17.254</td><td>00:50:56:F1:67:09</td><td>VMware</td></tr>
 <tr><td>192.168.17.128</td><td>Bilinmiyor</td><td>Bilinmiyor Üretici</td></tr>
 
@@ -62,337 +62,479 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ağ Güvenliği Risk Analizi Raporu - Nmap Tarama Sonuçları</title>
+    <title>Siber Güvenlik Risk Analizi Raporu</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
+            margin: 20px;
+            background-color: #f8f8f8;
+            padding: 0;
+        }
+        .container {
             max-width: 900px;
-            margin: 20px auto;
-            background-color: #f9f9f9;
-            padding: 20px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
             border-radius: 8px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
         }
         h1, h2, h3 {
-            color: #0056b3;
-            border-bottom: 2px solid #0056b3;
-            padding-bottom: 5px;
-            margin-top: 25px;
+            color: #004085;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 30px;
         }
         h1 {
             text-align: center;
-            color: #004085;
-            border-bottom: 3px solid #004085;
-            padding-bottom: 10px;
-            margin-bottom: 30px;
+            color: #0056b3;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
         }
         h2 {
             color: #0056b3;
-            border-bottom: 1px solid #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 8px;
         }
         h3 {
-            color: #0066cc;
-            font-size: 1.1em;
+            color: #004085;
             margin-top: 20px;
         }
-        ul {
-            list-style-type: disc;
-            margin-left: 20px;
-            padding-left: 0;
-        }
-        ol {
-            list-style-type: decimal;
-            margin-left: 20px;
-            padding-left: 0;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .risk-yuksek { color: #dc3545; font-weight: bold; }
-        .risk-orta { color: #ffc107; font-weight: bold; }
-        .risk-dusuk { color: #28a745; font-weight: bold; }
-        .note {
-            background-color: #e9f7ef;
-            border-left: 5px solid #28a745;
-            padding: 10px 15px;
-            margin-top: 20px;
-            border-radius: 4px;
+        p {
+            margin-bottom: 10px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
         th, td {
             border: 1px solid #ddd;
-            padding: 8px;
+            padding: 12px;
             text-align: left;
+            vertical-align: top;
         }
         th {
+            background-color: #0056b3;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
             background-color: #f2f2f2;
         }
-        strong {
-            color: #004085;
+        .severity-high { background-color: #ffcccc; color: #cc0000; font-weight: bold; }
+        .severity-medium { background-color: #ffe0b3; color: #e68a00; font-weight: bold; }
+        .severity-low { background-color: #d9edf7; color: #31708f; }
+        .severity-critical { background-color: #ff9999; color: #990000; font-weight: bold; }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        ol {
+            list-style-type: decimal;
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .note {
+            background-color: #e6f7ff;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .header-info {
+            text-align: right;
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 20px;
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h1>Siber Güvenlik Risk Analizi Raporu</h1>
 
-    <h1>Ağ Güvenliği Risk Analizi Raporu</h1>
-    <h2>Nmap Tarama Sonuçları Değerlendirmesi</h2>
+        <div class="header-info">
+            <p><strong>Rapor Tarihi:</strong> 15 Mayıs 2024</p>
+            <p><strong>Hazırlayan:</strong> Siber Güvenlik Uzmanı</p>
+            <p><strong>Müşteri:</strong> [Müşteri Adı/Kuruluş Adı]</p>
+        </div>
 
-    <p>
-        <strong>Rapor Tarihi:</strong> 26 Mayıs 2024<br>
-        <strong>Hazırlayan:</strong> Kıdemli Siber Güvenlik Uzmanı
-    </p>
+        <section id="giris">
+            <h2>1. Giriş</h2>
+            <p>Bu rapor, gerçekleştirilen Nmap ağ taraması sonuçlarına dayanarak, hedeflenen sistemdeki potansiyel güvenlik açıklarını ve riskleri değerlendirmek amacıyla hazırlanmıştır. Tarama sonuçları, sistemin mevcut güvenlik duruşunu anlamak ve olası tehditlere karşı önlemler almak için kritik bilgiler sağlamaktadır.</p>
+            <p>Amacımız, tespit edilen bulguları profesyonel bir bakış açısıyla analiz etmek, her bir bulgunun risk seviyesini belirlemek ve bu riskleri azaltmaya yönelik somut tavsiyelerde bulunmaktır. Bu rapor, müşteriye sunulacak ve iyileştirme süreçleri için bir yol haritası görevi görecektir.</p>
+        </section>
 
-    <hr>
+        <section id="bulgular">
+            <h2>2. Tespit Edilen Bulgular ve Risk Analizi</h2>
+            <p>Aşağıdaki tablo, Nmap taraması sonucunda tespit edilen açık portlar, ilgili servisler, versiyonları ve bu bulgulara ilişkin detaylı risk analizini içermektedir.</p>
 
-    <h2>1. Giriş</h2>
-    <p>
-        Bu rapor, sağlanan Nmap ağ tarama sonuçlarına dayanarak hedef sistem(ler)in mevcut güvenlik duruşunu değerlendirmek amacıyla hazırlanmıştır. Bulgular, potansiyel güvenlik zafiyetleri ve açıklıklar açısından incelenmiş olup, belirlenen riskler ve bu riskleri azaltmaya yönelik öneriler sunulmuştur. Raporun amacı, müşterinin ağ güvenliği bilincini artırmak ve gerekli iyileştirmeleri yapmasına yardımcı olmaktır.
-    </p>
+            <h3>2.1. Açık Portlar ve Servisler (M1)</h3>
+            <p><strong>Risk Seviyesi Göstergeleri:</strong></p>
+            <ul>
+                <li><span class="severity-critical">Kritik:</span> Acil müdahale gerektiren, yüksek ihtimalle sistemin tamamen ele geçirilmesine yol açabilecek zafiyetler.</li>
+                <li><span class="severity-high">Yüksek:</span> Önemli veri kaybına, hizmet kesintisine veya yetkisiz erişime yol açabilecek ciddi zafiyetler.</li>
+                <li><span class="severity-medium">Orta:</span> Belirli koşullar altında kötüye kullanılabilecek, ancak doğrudan kritik bir tehdit oluşturmayan zafiyetler.</li>
+                <li><span class="severity-low">Düşük:</span> Bilgi ifşası veya küçük etkilere neden olabilecek, ancak sistemin genel güvenliğini ciddi şekilde tehlikeye atmayan zafiyetler.</li>
+            </ul>
 
-    <h2>2. Yönetici Özeti</h2>
-    <p>
-        Yapılan Nmap taraması sonucunda incelenen sistem üzerinde <strong>çok sayıda eski ve bilinen zafiyetlere sahip servis</strong> tespit edilmiştir. FTP, SSH, DNS, HTTP (Apache), MySQL, PostgreSQL gibi kritik servislerin ciddi derecede güncel olmayan versiyonlarının çalıştığı gözlemlenmiştir. Ayrıca, Telnet, VNC, X11 gibi güvenli olmayan protokollerin kullanımı ve NFS/SMB gibi dosya paylaşım servislerinin açık olması, <strong>yetkisiz erişim ve veri sızıntısı</strong> için yüksek risk taşımaktadır. Ağda tanımlanamayan bir cihazın bulunması envanter yönetimi eksikliğine işaret etmektedir. Genel olarak, tarama yapılan ortamın <strong>çok yüksek güvenlik riskine</strong> sahip olduğu ve acil önlemler alınması gerektiği sonucuna varılmıştır.
-    </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port/Protokol</th>
+                        <th>Servis (Versiyon)</th>
+                        <th>Risk Seviyesi</th>
+                        <th>Açıklama ve Potansiyel Etki</th>
+                        <th>Öneriler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>21/tcp</td>
+                        <td>FTP (vsftpd 2.3.4)</td>
+                        <td class="severity-critical">KRİTİK</td>
+                        <td>Bu versiyonda kritik bir arka kapı (backdoor) zafiyeti bulunmaktadır. Uzaktan kod yürütmeye (RCE) izin verir ve saldırganların sisteme tam kontrol sağlamasına neden olabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Servisi acilen kapatın veya güncel, güvenli bir sürüme yükseltin.</li>
+                                <li>Daha güvenli alternatifler (örn: SFTP veya FTPS) kullanın.</li>
+                                <li>Gerekli değilse bu portu firewall üzerinden dış erişime kapatın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>22/tcp</td>
+                        <td>SSH (OpenSSH 4.7p1 Debian 8ubuntu1)</td>
+                        <td class="severity-medium">ORTA</td>
+                        <td>SSH protokolü doğası gereği güvenli olsa da, kullanılan versiyon oldukça eskidir (Debian 8 "Jessie" yaşam döngüsünün sonundadır). Bu durum, bilinen güvenlik açıklarına karşı savunmasızlık oluşturabilir (örn. CVE-2008-5161 gibi eski zafiyetler).</td>
+                        <td>
+                            <ul>
+                                <li>İşletim sistemini ve SSH servisini en güncel ve desteklenen sürüme yükseltin.</li>
+                                <li>Parola yerine anahtar tabanlı kimlik doğrulama kullanın.</li>
+                                <li>Zayıf parolaları engelleyen politikalar uygulayın.</li>
+                                <li><code>root</code> kullanıcısı ile doğrudan SSH erişimini devre dışı bırakın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>23/tcp</td>
+                        <td>Telnet (Bulunamadı)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>Telnet, kimlik doğrulama bilgilerini ve tüm iletişimi şifrelemeden, düz metin (plain text) olarak gönderir. Bu, ağ dinlemesi (sniffing) yapan bir saldırganın kullanıcı adlarını ve parolaları kolayca ele geçirmesine olanak tanır.</td>
+                        <td>
+                            <ul>
+                                <li>Telnet servisini acilen kapatın.</li>
+                                <li>Güvenli iletişim için sadece SSH kullanın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>25/tcp</td>
+                        <td>SMTP (Bulunamadı)</td>
+                        <td class="severity-low">DÜŞÜK</td>
+                        <td>SMTP servisi açık, ancak versiyon bilgisi bulunamadı. Potansiyel olarak açık röle (open relay) olarak kullanılabilir veya kullanıcı adı numaralandırmasına (user enumeration) izin verebilir.</td>
+                        <td>
+                            <ul>
+                                <li>SMTP servisini sadece iç ağdan erişilebilir hale getirin veya sadece gerekli IP adreslerine izin verin.</li>
+                                <li>Servisin açık röle olarak yapılandırılmadığından emin olun.</li>
+                                <li>Mümkünse TLS/SSL ile güvenli iletişim yapılandırması yapın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>53/tcp</td>
+                        <td>DOMAIN (BIND 9.4.2)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>BIND 9.4.2 versiyonu oldukça eskidir ve çok sayıda bilinen güvenlik açığı içermektedir (örn. DNS cache poisoning, DoS zafiyetleri). Bu, DNS kayıtlarının manipüle edilmesine veya servisin erişilemez hale gelmesine neden olabilir.</td>
+                        <td>
+                            <ul>
+                                <li>BIND servisini en son stabil sürüme (örn. BIND 9.16.x veya üstü) güncelleyin.</li>
+                                <li>DNSSEC (DNS Security Extensions) uygulamasını değerlendirin.</li>
+                                <li>Gereksiz özelliklerini devre dışı bırakarak servisi sıkılaştırın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>80/tcp</td>
+                        <td>HTTP (Apache 2.2.8)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>Apache HTTP Server 2.2.8 versiyonu çok eskidir (yaklaşık 2008 yılına ait). Bu versiyonda birçok kritik güvenlik açığı tespit edilmiş olup, uzaktan kod yürütme, bilgi ifşası ve hizmet reddi (DoS) saldırılarına karşı savunmasızdır.</td>
+                        <td>
+                            <ul>
+                                <li>Apache HTTP Server'ı en son stabil sürüme (örn. Apache 2.4.x) güncelleyin.</li>
+                                <li>Web uygulamalarının güvenliğini artırmak için bir Web Uygulama Güvenlik Duvarı (WAF) kullanmayı değerlendirin.</li>
+                                <li>Gereksiz modülleri devre dışı bırakın ve yapılandırmayı sıkılaştırın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>111/tcp</td>
+                        <td>RPCBIND (Versiyon 2)</td>
+                        <td class="severity-medium">ORTA</td>
+                        <td>RPCBind servisi, diğer RPC tabanlı servisleri (örn. NFS) listeler. Bilgi ifşasına veya DoS saldırılarına yol açabilir. Genellikle, bu portun doğrudan dışarıya açık olması önerilmez.</td>
+                        <td>
+                            <ul>
+                                <li>Bu portu sadece gerekli iç ağ segmentlerine açık bırakın, dış erişimi firewall ile engelleyin.</li>
+                                <li>Gereksiz RPC servislerini devre dışı bırakın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>139/tcp, 445/tcp</td>
+                        <td>NetBIOS-SSN (3.X - 4.X)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>SMB/NetBIOS servisleri açık. Belirtilen versiyon aralığı (3.X - 4.X), özellikle kritik EternalBlue (MS17-010) ve diğer SMB zafiyetlerine karşı savunmasız olabilecek eski sürümleri içerebilir. Bu zafiyetler uzaktan kod yürütme, bilgi ifşası ve kimlik bilgisi hırsızlığına yol açabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Sistemin güncel SMB yamalarını içerdiğinden emin olun (özellikle MS17-010).</li>
+                                <li>Sadece gerekli ağ segmentlerine erişim izni verin, dışarıya kapalı tutun.</li>
+                                <li>Güçlü parola politikaları uygulayın ve gereksiz SMB paylaşımlarını devre dışı bırakın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>513/tcp</td>
+                        <td>Login (Bulunamadı)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>Unix tabanlı sistemlerde kullanılan rlogin/rexec benzeri servisleri ifade eder. Telnet gibi, bu servisler de kimlik doğrulama bilgilerini düz metin olarak gönderir ve güvenli değildir. Güvenlik açıkları, yetkisiz erişime ve sistem ele geçirilmesine yol açabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Bu servisi acilen kapatın.</li>
+                                <li>Güvenli erişim için sadece SSH kullanın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>514/tcp</td>
+                        <td>TCPwrapped (Bulunamadı)</td>
+                        <td class="severity-medium">ORTA</td>
+                        <td>Bu genellikle Syslog servisi veya başka bir TCP tabanlı servis tarafından kullanılır ve erişimi TCP Wrappers ile kontrol edilir. Versiyon bilgisi olmaması, potansiyel zafiyetleri (örn. log enjeksiyonu, DoS) belirlemeyi zorlaştırır. Güvenli olmayan yapılandırmalarda bilgi ifşasına neden olabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Bu portu sadece güvenilen dahili kaynaklara açık tutun.</li>
+                                <li>Syslog yapılandırmasını inceleyin ve güvenli bir şekilde çalıştığından emin olun (örn. TLS üzerinden log gönderme).</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2049/tcp</td>
+                        <td>NFS (Versiyon 2-4)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>NFS (Network File System) servisi, genellikle yanlış yapılandırıldığında (örn. kimlik doğrulama olmadan erişime izin verme, <code>no_root_squash</code> seçeneği) ciddi güvenlik riskleri taşır. Saldırganlar dosya sistemine yetkisiz erişim sağlayarak hassas verilere ulaşabilir veya sistemde ayrıcalık yükseltmesi yapabilir.</td>
+                        <td>
+                            <ul>
+                                <li>NFS paylaşımlarını sadece gerekli iç ağ segmentlerine veya IP adreslerine kısıtlayın.</li>
+                                <li>Kimlik doğrulama (örn. Kerberos) kullanmayı zorunlu kılın.</li>
+                                <li><code>root_squash</code> ve <code>all_squash</code> seçeneklerini dikkatlice yapılandırın.</li>
+                                <li>Gerekli değilse bu servisi devre dışı bırakın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2121/tcp</td>
+                        <td>FTP (Versiyon 1.3.1)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>FTP versiyon 1.3.1 oldukça eski olup, bilinen birçok güvenlik açığına karşı savunmasızdır. Bu, uzaktan kod yürütme, bilgi ifşası ve hizmet reddi saldırılarına yol açabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Servisi acilen kapatın veya güncel, güvenli bir sürüme yükseltin.</li>
+                                <li>Daha güvenli alternatifler (örn: SFTP veya FTPS) kullanın.</li>
+                                <li>Gerekli değilse bu portu firewall üzerinden dış erişime kapatın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3306/tcp</td>
+                        <td>MySQL (5.0.51a-3ubuntu5)</td>
+                        <td class="severity-critical">KRİTİK</td>
+                        <td>MySQL 5.0.51a versiyonu çok eskidir (2007 yılına ait). Bu versiyonda birçok kritik güvenlik açığı (örn. uzaktan kod yürütme, kimlik doğrulama atlatma, bilgi ifşası) bulunmaktadır. Saldırganlar veritabanına yetkisiz erişim sağlayabilir, verileri çalabilir, değiştirebilir veya silebilir.</td>
+                        <td>
+                            <ul>
+                                <li>MySQL veritabanını en son stabil sürüme (örn. MySQL 8.x) acilen güncelleyin.</li>
+                                <li>Veritabanına erişimi sadece gerekli uygulamaların ve iç IP adreslerinin bulunduğu ağ segmentlerine kısıtlayın.</li>
+                                <li>Güçlü parolalar kullanın ve gereksiz kullanıcı hesaplarını silin.</li>
+                                <li>En düşük ayrıcalık prensibini uygulayın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5432/tcp</td>
+                        <td>PostgreSQL (8.3.0 - 8.3.7)</td>
+                        <td class="severity-critical">KRİTİK</td>
+                        <td>PostgreSQL 8.3.x versiyonu çok eskidir (2013 yılında yaşam döngüsü sona ermiştir). Bu versiyonda birçok kritik güvenlik açığı (örn. uzaktan kod yürütme, kimlik doğrulama atlatma, bilgi ifşası) bulunmaktadır. Saldırganlar veritabanına yetkisiz erişim sağlayabilir, verileri çalabilir, değiştirebilir veya silebilir.</td>
+                        <td>
+                            <ul>
+                                <li>PostgreSQL veritabanını en son stabil sürüme (örn. PostgreSQL 16.x) acilen güncelleyin.</li>
+                                <li>Veritabanına erişimi sadece gerekli uygulamaların ve iç IP adreslerinin bulunduğu ağ segmentlerine kısıtlayın.</li>
+                                <li>Güçlü parolalar kullanın ve gereksiz kullanıcı hesaplarını silin.</li>
+                                <li>En düşük ayrıcalık prensibini uygulayın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5900/tcp</td>
+                        <td>VNC (Bulunamadı)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>VNC (Virtual Network Computing) servisi, uzaktan masaüstü erişimi sağlar. Şifresiz veya zayıf parola ile yapılandırılmış VNC sunucuları, saldırganların sisteme tam grafiksel erişim sağlamasına olanak tanır.</td>
+                        <td>
+                            <ul>
+                                <li>Gerekli değilse VNC servisini kapatın.</li>
+                                <li>Erişim için güçlü parolalar kullanın.</li>
+                                <li>VNC erişimini VPN veya SSH tünellemesi gibi güvenli tüneller üzerinden sağlayın.</li>
+                                <li>Sadece güvenilen IP adreslerinden erişime izin verin.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6000/tcp</td>
+                        <td>X11 (Bulunamadı)</td>
+                        <td class="severity-high">YÜKSEK</td>
+                        <td>X11 (X Window System) servisi, genellikle uzaktan grafik arayüzü erişimi için kullanılır. Güvenli olmayan yapılandırmalarda (örn. <code>xhost +</code>), saldırganlar uzaktan komut çalıştırabilir, tuş vuruşlarını dinleyebilir veya ekran görüntülerini ele geçirebilir.</td>
+                        <td>
+                            <ul>
+                                <li>Gerekli değilse X11 servisini kapatın.</li>
+                                <li>Erişimi sadece güvenli tünel (SSH X Forwarding) üzerinden sağlayın.</li>
+                                <li><code>xhost +</code> gibi zayıf yapılandırmalardan kaçının.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8009/tcp</td>
+                        <td>AJP13 (Bulunamadı)</td>
+                        <td class="severity-medium">ORTA</td>
+                        <td>AJP13 (Apache JServ Protocol) genellikle Apache HTTP Server ile Tomcat uygulama sunucusu arasında kullanılır. Bu portun doğrudan internete açık olması veya yanlış yapılandırılması (örn. CVE-2020-1938/Ghostcat), dizin gezintisi, bilgi ifşası veya uzaktan kod yürütme gibi zafiyetlere yol açabilir.</td>
+                        <td>
+                            <ul>
+                                <li>Bu portu sadece Apache HTTP Server'dan erişilebilir olacak şekilde yapılandırın, doğrudan internete açmayın.</li>
+                                <li>Apache Tomcat ve AJP Connector'ı en güncel ve yamalı sürüme güncelleyin.</li>
+                                <li>AJP Connector için güçlü parolalar ve erişim kontrol listeleri (ACL) kullanın.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-    <h2>3. Tarama Bilgileri</h2>
-    <ul>
-        <li><strong>Tarama Yöntemi:</strong> Nmap Ağ Tarama Aracı</li>
-        <li><strong>Tarama Hedefi:</strong> Belirtilen IP aralığı ve cihazlar</li>
-        <li><strong>Tarama Amacı:</strong> Açık portların, çalışan servislerin ve versiyonların tespiti, ağdaki cihazların belirlenmesi.</li>
-    </ul>
+            <h3>2.2. Ağdaki Cihazlar (M4)</h3>
+            <p>Tarama sonuçları, ağdaki cihazların genel bir görünümünü sunmaktadır. Tüm tespit edilen cihazların VMware üreticisine sahip olması, bu ortamın sanallaştırılmış olduğunu düşündürmektedir. </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>IP Adresi</th>
+                        <th>MAC Adresi</th>
+                        <th>Üretici</th>
+                        <th>Açıklama</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>192.168.17.1</td>
+                        <td>00:50:56:C0:00:08</td>
+                        <td>VMware</td>
+                        <td>Sanallaştırılmış bir ortamda çalışan cihaz (muhtemelen varsayılan ağ geçidi veya bir sanal makine).</td>
+                    </tr>
+                    <tr>
+                        <td>192.168.17.2</td>
+                        <td>00:50:56:E5:76:67</td>
+                        <td>VMware</td>
+                        <td>Sanallaştırılmış bir ortamda çalışan cihaz.</td>
+                    </tr>
+                    <tr>
+                        <td>192.168.17.130</td>
+                        <td>00:0C:29:00:A6:F0</td>
+                        <td>VMware</td>
+                        <td>Sanallaştırılmış bir ortamda çalışan cihaz.</td>
+                    </tr>
+                    <tr>
+                        <td>192.168.17.254</td>
+                        <td>00:50:56:F1:67:09</td>
+                        <td>VMware</td>
+                        <td>Sanallaştırılmış bir ortamda çalışan cihaz (muhtemelen ağ geçidi veya yönetim arayüzü).</td>
+                    </tr>
+                    <tr>
+                        <td>192.168.17.128</td>
+                        <td>Bilinmiyor</td>
+                        <td>Bilinmiyor Üretici</td>
+                        <td>MAC adresi ve üreticisi tespit edilemeyen bir cihaz. Bu, bir güvenlik cihazı (firewall), router veya Nmap tarafından tam olarak algılanamayan bir ana bilgisayar olabilir.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>Risk Analizi:</h4>
+            <ul>
+                <li><strong>Sanallaştırılmış Ortam (VMware):</strong> Ortamın sanallaştırılmış olması, hypervisor (VMware ESXi/Workstation) üzerindeki zafiyetlerin tüm sanal makineleri etkileyebileceği anlamına gelir. Hypervisor'ün kendisinin güncel ve sıkılaştırılmış olduğundan emin olunmalıdır.</li>
+                <li><strong>Bilinmeyen Cihaz (192.168.17.128):</strong> MAC adresi ve üreticisi bilinmeyen bir cihazın varlığı, ağdaki envanter yönetiminde eksiklik olduğunu düşündürebilir. Bu cihazın ne olduğu, hangi amaca hizmet ettiği ve güvenlik yapılandırması kritik öneme sahiptir. Bu, izinsiz bir cihaz veya bir saldırgan tarafından yerleştirilmiş bir sistem olabilir.</li>
+            </ul>
+        </section>
 
-    <hr>
+        <section id="genel-degerlendirme">
+            <h2>3. Genel Değerlendirme</h2>
+            <p>Yapılan Nmap taraması sonuçları, hedeflenen sistemin ciddi güvenlik zafiyetleri barındırdığını açıkça göstermektedir. Özellikle:</p>
+            <ul>
+                <li><strong>Eski ve Zafiyetli Servis Versiyonları:</strong> FTP (vsftpd 2.3.4), BIND 9.4.2, Apache 2.2.8, MySQL 5.0.51a, PostgreSQL 8.3.x gibi çok eski ve kritik zafiyetleri barındıran servis versiyonları tespit edilmiştir. Bu servisler, uzaktan kod yürütme (RCE), bilgi ifşası ve hizmet reddi (DoS) saldırıları için açık kapı bırakmaktadır.</li>
+                <li><strong>Güvenli Olmayan Protokoller:</strong> Telnet, rlogin/rexec (513/tcp) gibi düz metin tabanlı ve güvenli olmayan protokollerin aktif olması, kimlik bilgisi hırsızlığı riskini son derece artırmaktadır.</li>
+                <li><strong>Yanlış Yapılandırma Potansiyeli:</strong> NFS, SMB/NetBIOS, VNC ve X11 gibi servislerin genellikle yanlış yapılandırıldığında ciddi erişim zafiyetlerine yol açtığı bilinmektedir. Mevcut bulgular, bu servislerin güvensiz bir şekilde yapılandırılmış olabileceği riskini taşımaktadır.</li>
+                <li><strong>Kapsamlı Bir Yama ve Güncelleme Eksikliği:</strong> Tespit edilen çok sayıda eski versiyon, sistem genelinde kapsamlı bir yama ve güncelleme yönetim sürecinin eksikliğine işaret etmektedir. Bu durum, sisteme yönelik her türlü bilinen saldırı vektörüne karşı savunmasızlık oluşturur.</li>
+                <li><strong>Sanallaştırma Ortamı Riskleri:</strong> Tüm cihazların VMware üzerinde çalışması, hypervisor güvenliğinin de kritik öneme sahip olduğunu göstermektedir.</li>
+                <li><strong>Envanter Yönetimi Eksikliği:</strong> MAC adresi ve üreticisi bilinmeyen bir cihazın varlığı, ağ envanter yönetiminde eksiklikler olduğunu düşündürmektedir.</li>
+            </ul>
+            <p>Bu bulgular ışığında, sistemin siber saldırılara karşı yüksek derecede savunmasız olduğu ve <strong>acil müdahale gerektiren KRİTİK riskler</strong> barındırdığı değerlendirilmektedir. Sistem güvenliğinin temelini oluşturan birçok bileşende ciddi güvenlik açıkları mevcuttur. </p>
+        </section>
 
-    <h2>4. Bulgular</h2>
+        <section id="oneriler">
+            <h2>4. Öneriler ve Eylem Planı</h2>
+            <p>Tespit edilen risklerin giderilmesi ve sistemin güvenlik duruşunun iyileştirilmesi için aşağıdaki eylem planının uygulanması tavsiye edilmektedir:</p>
 
-    <h3>4.1. Açık Portlar ve Çalışan Servisler (M1)</h3>
-    <p>Aşağıda taranan sistemde tespit edilen açık portlar, ilgili servisler ve versiyon bilgileri listelenmiş olup, her bir bulgunun kısa bir ön değerlendirmesi yapılmıştır:</p>
-    <ul>
-        <li><strong>Port 21/tcp - FTP (vsftpd 2.3.4):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> vsftpd 2.3.4 versiyonu, 2011 yılında keşfedilmiş bir arka kapı (backdoor) zafiyetine (CVE-2011-4130) sahiptir. Bu zafiyet, kötü niyetli bir saldırganın hedef sistemde komut çalıştırmasına olanak tanır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek / Kritik</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 22/tcp - SSH (OpenSSH 4.7p1 Debian 8ubuntu1):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> SSH servisi güvenli olmakla birlikte, kullanılan 4.7p1 versiyonu oldukça eskidir. Debian 8u1 ifadesi işletim sisteminin de eski olduğunu gösterir. Eski SSH versiyonları güncel şifreleme algoritmalarını desteklemeyebilir ve bilinen zafiyetlere karşı savunmasız olabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 23/tcp - Telnet (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Telnet, kimlik bilgilerini ve tüm iletişimi şifresiz (açık metin olarak) ileten, güvenli olmayan bir protokoldür. Ağ dinleme (sniffing) saldırıları ile kolayca kullanıcı adı ve parolalar ele geçirilebilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 25/tcp - SMTP (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> SMTP (e-posta gönderme) servisi. Versiyon bilgisi olmasa da, açık bir SMTP sunucusu yetkisiz e-posta gönderme (open relay) veya bilgi toplama (kullanıcı adları, e-posta adresleri) amaçlı kullanılabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 53/tcp - DNS (BIND 9.4.2):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> BIND 9.4.2 versiyonu çok eski olup, DNS önbellek zehirlenmesi (cache poisoning), hizmet reddi (DoS) ve diğer uzaktan kod çalıştırma zafiyetleri gibi birçok bilinen güvenlik açığına sahiptir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 80/tcp - HTTP (Apache httpd 2.2.8):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Apache HTTP Server 2.2.8 versiyonu oldukça eskidir. Bu versiyon, çeşitli uzaktan kod çalıştırma, DoS ve bilgi sızdırma zafiyetleri dahil olmak üzere birçok bilinen güvenlik açığı içermektedir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 111/tcp - rpcbind (versiyon 2):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> RPC (Remote Procedure Call) servislerinin kayıt defteridir. Genellikle NFS ve diğer dağıtık servislerle birlikte kullanılır. rpcbind'in açık olması, NFS paylaşım bilgilerinin kolayca elde edilmesine olanak tanır ve potansiyel olarak DoS saldırılarına veya bilgi toplama saldırılarına yol açabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 139/tcp & 445/tcp - NetBIOS-SSN (Samba smbd 3.X - 4.X):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> SMB/CIFS (Windows Dosya Paylaşımı) protokolü. Samba 3.x ve 4.x serileri geniş bir yelpazeyi kapsasa da, bu eski versiyonlarda EternalBlue (WannaCry, NotPetya gibi zararlı yazılımların kullandığı) benzeri SMB zafiyetleri veya Samba'ya özgü uzaktan kod çalıştırma zafiyetleri bulunma ihtimali çok yüksektir. Yetkisiz dosya erişimi ve sistem kontrolü ele geçirme riski vardır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek / Kritik</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 513/tcp - login (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Unix tabanlı sistemlerde eski bir uzaktan giriş servisidir. Genellikle güvenli değildir ve Telnet gibi açık metin iletişim kullanabilir. Yetkisiz erişim riski taşır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 514/tcp - tcpwrapped (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Bu portta çalışan servis büyük olasılıkla tcpwrappers tarafından korunan bir servistir. Ancak "tcpwrapped" ifadesi, servisin tam olarak ne olduğunun tespit edilemediğini gösterir. Genellikle rsh, rlogin, syslog gibi eski servislerle ilişkilendirilir. Bilinmeyen bir servis potansiyel bir güvenlik açığıdır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 2049/tcp - NFS (versiyon 2-4):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Ağ Dosya Sistemi (NFS). Genellikle yanlış yapılandırıldığında (örneğin, kök dizin paylaşımı veya yetkisiz IP adreslerinden erişime izin verme) ciddi dosya sistemi erişim zafiyetlerine yol açar. rpcbind (111) ile birlikte ciddi risk oluşturur.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 2121/tcp - FTP (Pure-FTPd 1.3.1):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Standart dışı bir portta (2121) çalışan başka bir FTP servisi. Pure-FTPd 1.3.1 versiyonu da çok eski olup, bilinen birçok zafiyete sahiptir. Yetkisiz dosya erişimi veya kod çalıştırma riski taşır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek / Kritik</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 3306/tcp - MySQL (versiyon 5.0.51a-3ubuntu5):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> MySQL 5.0.x versiyonu çok eskidir. SQL enjeksiyonu, kimlik doğrulama atlatma, ayrıcalık yükseltme ve diğer uzaktan kod çalıştırma zafiyetleri gibi birçok kritik güvenlik açığına sahiptir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek / Kritik</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 5432/tcp - PostgreSQL (versiyon 8.3.0 - 8.3.7):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> PostgreSQL 8.3.x versiyonu da MySQL gibi oldukça eskidir. Benzer şekilde, kimlik doğrulama atlatma, SQL enjeksiyonu ve uzaktan kod çalıştırma gibi birçok kritik güvenlik açığı içermektedir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek / Kritik</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 5900/tcp - VNC (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> VNC (Virtual Network Computing) uzaktan masaüstü erişim protokolüdür. Genellikle zayıf kimlik doğrulama mekanizmaları (kaba kuvvet saldırılarına açık) ve şifresiz iletişim kullanması nedeniyle ciddi bir güvenlik riski taşır. Uzaktan sisteme tam kontrol sağlanabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 6000/tcp - X11 (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> X Pencere Sistemi. Genellikle kimlik doğrulaması zayıf veya hiç olmayan yapılandırmalarda, uzak bir saldırganın sistemin grafik oturumuna erişmesine veya tuş vuruşlarını dinlemesine olanak tanır.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-yuksek">Yüksek</span></li>
-            </ul>
-        </li>
-        <li><strong>Port 8009/tcp - ajp13 (Versiyon Bulunamadı):</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Apache JServ Protocol (AJP). Genellikle Apache HTTP sunucusu ile Tomcat gibi bir uygulama sunucusu arasında iletişim kurmak için kullanılır. Zayıf yapılandırılmış AJP konektörleri, sunucu tarafı istek sahtekarlığı (SSRF) veya hassas bilgilere erişim gibi zafiyetlere yol açabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-    </ul>
+            <h3>4.1. Acil Eylemler (Kritik ve Yüksek Riskler İçin)</h3>
+            <ol>
+                <li><strong>vsftpd 2.3.4 Backdoor Zafiyeti (Port 21):</strong> Servisi acilen durdurun veya güncel, güvenli bir FTP çözümüyle değiştirin (SFTP/FTPS).</li>
+                <li><strong>Telnet (Port 23) ve Login (Port 513):</strong> Bu güvensiz servisleri derhal kapatın. Uzaktan erişim için sadece SSH kullanın.</li>
+                <li><strong>MySQL 5.0.51a (Port 3306) ve PostgreSQL 8.3.x (Port 5432):</strong> Veritabanı yönetim sistemlerini en son stabil ve desteklenen sürümlere acilen yükseltin. Erişim kontrol listelerini sıkılaştırın ve güçlü parolalar kullanın.</li>
+                <li><strong>VNC (Port 5900) ve X11 (Port 6000):</strong> Gerekli değilse bu servisleri kapatın. Zorunlu hallerde, sadece VPN veya SSH tünellemesi gibi güvenli yöntemlerle erişime izin verin ve güçlü kimlik doğrulama uygulayın.</li>
+                <li><strong>Apache 2.2.8 (Port 80) ve BIND 9.4.2 (Port 53):</strong> Bu servisleri en son stabil sürümlere acilen güncelleyin ve yapılandırmalarını sıkılaştırın.</li>
+            </ol>
 
-    <h3>4.2. Ağdaki Cihazlar (M4)</h3>
-    <p>Ağda tespit edilen cihazlar ve üretici bilgileri aşağıdaki gibidir:</p>
-    <ul>
-        <li><strong>IP: 192.168.17.1, MAC: 00:50:56:C0:00:08, Üretici: VMware</strong></li>
-        <li><strong>IP: 192.168.17.2, MAC: 00:50:56:E5:76:67, Üretici: VMware</strong></li>
-        <li><strong>IP: 192.168.17.129, MAC: 00:0C:29:EF:DD:5C, Üretici: VMware</strong></li>
-        <li><strong>IP: 192.168.17.254, MAC: 00:50:56:F1:67:09, Üretici: VMware</strong></li>
-        <li><strong>IP: 192.168.17.128, MAC: Bilinmiyor, Üretici: Bilinmiyor Üretici</strong>
-            <ul>
-                <li><strong>Değerlendirme:</strong> Ağdaki tüm cihazların VMware ortamında sanallaştırılmış makineler olması, genel güvenlik duruşunun sanallaştırma katmanına da bağlı olduğunu göstermektedir. Ancak <strong>192.168.17.128 IP adresindeki cihazın MAC adresi ve üreticisinin bilinmiyor olması</strong>, ağ envanterinde bir eksiklik veya kontrolsüz bir cihazın varlığına işaret etmektedir. Bu tür cihazlar, ağa yetkisiz erişim noktası veya içeriden bir tehdit unsuru olabilir.</li>
-                <li><strong>Risk Düzeyi:</strong> <span class="risk-orta">Orta</span></li>
-            </ul>
-        </li>
-    </ul>
+            <h3>4.2. Genel Güvenlik İyileştirmeleri</h3>
+            <ol start="6">
+                <li><strong>Yama ve Güncelleme Yönetimi:</strong> Tüm işletim sistemleri, servisler ve uygulamalar için düzenli ve sistematik bir yama ve güncelleme yönetimi süreci oluşturun ve uygulayın. Tüm EOL (End-of-Life) ürünlerin güncellenmesi veya değiştirilmesi sağlanmalıdır.</li>
+                <li><strong>Ağ Segmentasyonu ve Erişim Kontrolleri:</strong>
+                    <ul>
+                        <li>Gereksiz portları (özellikle internete açık olanları) bir güvenlik duvarı (firewall) aracılığıyla kapatın.</li>
+                        <li>Her bir servise (örn. SMTP, RPCBind, NFS, AJP13) sadece ihtiyaç duyan ve güvenilen kaynak IP adreslerinden erişime izin verin.</li>
+                        <li>Kritik servisleri ve veritabanlarını ayrı ağ segmentlerinde izole edin.</li>
+                    </ul>
+                </li>
+                <li><strong>Güçlü Kimlik Doğrulama ve Parola Politikaları:</strong> Tüm servisler ve kullanıcı hesapları için güçlü, karmaşık parolalar zorunlu kılın ve çok faktörlü kimlik doğrulama (MFA) kullanımını değerlendirin.</li>
+                <li><strong>En Düşük Ayrıcalık Prensibi:</strong> Kullanıcı ve servis hesaplarına sadece işlevlerini yerine getirebilmeleri için gerekli olan en düşük ayrıcalıkları atayın.</li>
+                <li><strong>Sanallaştırma Ortamı Güvenliği:</strong> VMware hypervisor'ünün ve ilgili bileşenlerinin en güncel yamalara sahip olduğundan ve güvenlik sıkılaştırma kılavuzlarına (örn. VMware Security Hardening Guide) uygun şekilde yapılandırıldığından emin olun.</li>
+                <li><strong>Envanter Yönetimi:</strong> Ağdaki tüm cihazların (IP, MAC, üretici, amacı) kapsamlı bir envanterini oluşturun ve sürekli güncel tutun. Bilinmeyen cihazları tespit edin ve açıklığa kavuşturun.</li>
+                <li><strong>Güvenlik Denetimi ve İzleme:</strong> Güvenlik olaylarını tespit etmek ve anormal aktiviteleri izlemek için merkezi log yönetimi (SIEM) ve saldırı tespit/önleme sistemleri (IDS/IPS) kullanın.</li>
+                <li><strong>Güvenlik Politikaları ve Farkındalık Eğitimi:</strong> Kapsamlı siber güvenlik politikaları oluşturun ve bu politikaların tüm çalışanlar tarafından anlaşılmasını ve uygulanmasını sağlamak için düzenli farkındalık eğitimleri düzenleyin.</li>
+            </ol>
+        </section>
 
-    <hr>
+        <section id="yasal-uyari">
+            <h2>5. Yasal Uyarı</h2>
+            <p>Bu rapor, Nmap taraması sonucunda elde edilen verilere dayanmaktadır ve taramanın yapıldığı an itibarıyla tespit edilen bulguları içermektedir. Ağ ortamının dinamik yapısı nedeniyle, bu raporda belirtilmeyen veya tarama sonrasında ortaya çıkan yeni güvenlik açıkları bulunabilir. Bu rapor, yasal bir belge niteliğinde olmayıp, sadece güvenlik risklerinin anlaşılması ve giderilmesi için bir kılavuz görevi görmektedir. Şirketiniz, önerilen aksiyonları uygulamak veya kendi risk değerlendirmesini yapmak konusunda tam sorumluluğa sahiptir. Uygulanan değişikliklerin sistem üzerinde beklenmedik etkilere yol açmaması için tüm öneriler dikkatli bir şekilde ve kontrollü bir ortamda test edilerek uygulanmalıdır.</p>
+        </section>
 
-    <h2>5. Risk Analizi</h2>
-    <p>Bulgular ışığında, tespit edilen riskler önem derecelerine göre sınıflandırılmıştır:</p>
-
-    <h3>5.1. Yüksek Riskler</h3>
-    <ul>
-        <li><strong>Kritik Yazılım Zafiyetleri:</strong> vsftpd 2.3.4 (arka kapı), BIND 9.4.2, Apache 2.2.8, MySQL 5.0.x, PostgreSQL 8.3.x ve Pure-FTPd 1.3.1 gibi çok eski ve bilinen ciddi zafiyetlere sahip servislerin çalışması, uzaktan kod çalıştırma, kimlik doğrulama atlatma ve tam sistem kontrolü ele geçirme gibi saldırılara zemin hazırlamaktadır.</li>
-        <li><strong>Güvenli Olmayan Protokol Kullanımı:</strong> Telnet, VNC ve X11 gibi şifresiz iletişim kuran veya zayıf kimlik doğrulamasına sahip servislerin açık olması, hassas bilgilerin ele geçirilmesine ve yetkisiz uzak erişime olanak tanımaktadır.</li>
-        <li><strong>Yetkisiz Erişim ve Veri Sızıntısı Potansiyeli:</strong> NFS ve SMB (Samba) servislerinin açık ve büyük olasılıkla yanlış yapılandırılmış olması, ağdaki dosya sistemlerine yetkisiz erişim ve hassas veri sızıntısı riskini artırmaktadır. Samba'nın eski versiyonları EternalBlue benzeri kritik zafiyetlere açık olabilir.</li>
-        <li><strong>Sistem Açıklığı ve Bilgi Toplama:</strong> Tüm bu eski servisler, bir saldırganın sistem hakkında detaylı bilgi toplaması ve hedefe yönelik saldırılar geliştirmesi için geniş bir yüzey sunmaktadır.</li>
-    </ul>
-
-    <h3>5.2. Orta Riskler</h3>
-    <ul>
-        <li><strong>Genel Sistem Güncel Olmama Durumu:</strong> SSH 4.7p1 gibi nispeten daha az kritik olan ancak yine de eski versiyonlar, gelecekteki güvenlik açıkları için potansiyel oluşturur ve güncel güvenlik standartlarını karşılamaz.</li>
-        <li><strong>Bilinmeyen Cihaz Varolması:</strong> Ağda MAC adresi ve üreticisi bilinmeyen bir cihazın bulunması, ağ envanter yönetimi eksikliğine ve kontrolsüz bir erişim noktasına işaret eder. Bu cihaz, kötü amaçlı bir yazılıma sahip olabilir veya ağa yetkisiz giriş için kullanılabilir.</li>
-        <li><strong>SMTP ve AJP13 Servisleri:</strong> Versiyon bilgisi olmasa da, bu servislerin yanlış yapılandırılması durumunda bilgi toplama, hizmet reddi veya uygulama seviyesi zafiyetlere yol açabilir.</li>
-    </ul>
-
-    <h3>5.3. Düşük Riskler</h3>
-    <ul>
-        <li>Mevcut bulgular ışığında doğrudan düşük risk olarak değerlendirilebilecek belirgin bir durum bulunmamaktadır. Açık olan tüm portlar ve çalışan servisler, ya yüksek ya da orta düzeyde güvenlik riski taşımaktadır.</li>
-    </ul>
-
-    <hr>
-
-    <h2>6. Öneriler</h2>
-    <p>Tespit edilen riskleri azaltmak ve sistemin güvenlik duruşunu güçlendirmek için aşağıdaki acil ve uzun vadeli önlemlerin alınması şiddetle tavsiye edilir:</p>
-
-    <ol>
-        <li>
-            <strong>Acil Yama Yönetimi ve Güncelleme:</strong>
-            <ul>
-                <li>vsftpd, BIND, Apache, MySQL, PostgreSQL ve Pure-FTPd gibi kritik zafiyetlere sahip tüm servisler derhal en güncel ve desteklenen versiyonlara güncellenmelidir. Bu güncellemeler, bilinen güvenlik açıklarını kapatacaktır.</li>
-                <li>İşletim sistemi (Debian 8ubuntu1 gibi) de dahil olmak üzere tüm sistem bileşenleri düzenli olarak yamalanmalı ve güncel tutulmalıdır.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Güvenli Olmayan Servislerin Kapatılması/Değiştirilmesi:</strong>
-            <ul>
-                <li><strong>Telnet (Port 23), VNC (Port 5900) ve X11 (Port 6000)</strong> servisleri derhal kapatılmalı veya SSH (Port 22) gibi güvenli, şifreli alternatiflerle değiştirilmelidir. Uzaktan yönetim için SSH'nin yalnızca anahtar tabanlı kimlik doğrulama ile kullanılması önerilir.</li>
-                <li>Login (Port 513) gibi eski ve güvenli olmayan Unix servisleri tamamen kaldırılmalı veya erişimleri kısıtlanmalıdır.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Servislerin Güvenli Yapılandırılması:</strong>
-            <ul>
-                <li><strong>NFS (Port 2049) ve SMB (Port 139, 445):</strong> Bu dosya paylaşım servislerinin erişim izinleri ve yetkilendirmeleri sıkı bir şekilde gözden geçirilmelidir. Yalnızca belirli IP adreslerine ve kullanıcı hesaplarına erişim izni verilmeli, en az yetki prensibi uygulanmalıdır. Anonim erişim veya "root" yetkisi ile paylaşım kesinlikle engellenmelidir.</li>
-                <li><strong>SMTP (Port 25):</strong> Açık relay durumunda olup olmadığı kontrol edilmeli ve yetkisiz e-posta gönderimini engelleyecek şekilde yapılandırılmalıdır.</li>
-                <li><strong>AJP13 (Port 8009):</strong> Eğer Apache ve Tomcat kullanılıyorsa, AJP konektörü yalnızca yerel erişime izin verecek şekilde yapılandırılmalı ve internete doğrudan maruz bırakılmamalıdır.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Güçlü Kimlik Doğrulama ve Yetkilendirme Mekanizmaları:</strong>
-            <ul>
-                <li>Tüm servisler için karmaşık parolalar zorunlu kılınmalı ve mümkünse iki faktörlü kimlik doğrulama (2FA) uygulanmalıdır.</li>
-                <li>Varsayılan veya zayıf kullanıcı adları/parolalar değiştirilmeli.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Ağ Segmentasyonu ve Erişim Kontrolü:</strong>
-            <ul>
-                <li>Sistemler, ihtiyaçlarına göre farklı güvenlik bölgelerine (DMZ, iç ağ, yönetim ağı vb.) ayrılarak ağ segmentasyonu yapılmalıdır.</li>
-                <li>Ağ seviyesinde güvenlik duvarları (firewall) kullanılarak, yalnızca gerekli portlara ve IP adreslerine erişim izni verilmelidir (Least Privilege Prensibi).</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Kapsamlı Envanter Yönetimi:</strong>
-            <ul>
-                <li>Ağdaki <strong>192.168.17.128</strong> IP adresli bilinmeyen cihazın kimliği derhal tespit edilmeli, amacı belirlenmeli ve güvenlik politikaları doğrultusunda yönetilmelidir. Tanımlanamayan cihazlar ağdan izole edilmelidir.</li>
-                <li>Tüm ağ cihazları ve sunucular için güncel bir envanter tutulmalı, hangi servisin hangi versiyonda çalıştığı düzenli olarak kaydedilmelidir.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Düzenli Güvenlik Taramaları ve Sızma Testleri:</strong>
-            <ul>
-                <li>Benzer Nmap taramaları ve daha derinlemesine zafiyet taramaları düzenli aralıklarla yapılmalı, tespit edilen yeni zafiyetler için proaktif önlemler alınmalıdır.</li>
-                <li>Belirli periyotlarla sızma testleri (penetration testing) yaptırılarak sistemin gerçek dünya saldırılarına karşı dayanıklılığı test edilmelidir.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Loglama ve İzleme:</strong>
-            <ul>
-                <li>Tüm kritik servislerin ve sistemlerin güvenlik logları etkinleştirilmeli, merkezi bir log yönetim sistemi (SIEM) ile toplanmalı ve düzenli olarak izlenerek anomaliler tespit edilmelidir.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <hr>
-
-    <h2>7. Sonuç</h2>
-    <p>
-        Yapılan Nmap tarama analizine göre, incelenen ağ ortamı <strong>çok sayıda eski yazılım versiyonu ve güvensiz protokol kullanımı</strong> nedeniyle ciddi güvenlik riskleri taşımaktadır. Tespit edilen zafiyetler, yetkisiz erişim, veri sızıntısı ve sistemin tamamen ele geçirilmesi gibi kritik sonuçlara yol açabilecek potansiyele sahiptir. Bu riskleri minimize etmek ve sistemin güvenliğini sağlamak için yukarıda belirtilen önerilerin <strong>ivedilikle ve titizlikle</strong> uygulanması gerekmektedir. Güvenlik, devamlılık arz eden bir süreç olduğundan, düzenli taramalar, güncellemeler ve güvenlik politikalarına uyum kritik öneme sahiptir.
-    </p>
-
-    <div class="note">
-        <strong>Yasal Uyarı:</strong> Bu rapor, sağlanan Nmap tarama sonuçlarına dayalı bir ön değerlendirme ve risk analizidir. Tam kapsamlı bir güvenlik değerlendirmesi için daha derinlemesine zafiyet taramaları, yapılandırma denetimleri ve sızma testleri yapılması önerilir. Bu raporda belirtilen önerilerin uygulanması, sistemlerin güvenlik duruşunu önemli ölçüde artıracaktır ancak mutlak güvenlik garanti etmez.
+        <div class="footer">
+            <p>&copy; 2024 [Siber Güvenlik Danışmanlık Firması Adı] - Tüm Hakları Saklıdır.</p>
+            <p>Hazırlayan: Kıdemli Siber Güvenlik Uzmanı</p>
+        </div>
     </div>
-
 </body>
 </html>
 ```</div>

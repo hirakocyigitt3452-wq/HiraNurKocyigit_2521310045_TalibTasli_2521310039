@@ -101,7 +101,7 @@ def html_rapor_olustur(m1_veri, m2_veri, ai_rapor):
     print("\n[+] GÖREV TAMAMLANDI! Sonuçlar 'guvenlik_raporu.html' adlı dosyaya kaydedildi.")
 
 if __name__ == "__main__":
-    hedef_ip = input("M1 için hedef IP adresini girin (Örn: 192.168.17.129): ")
+    hedef_ip = input("M1 için hedef IP adresini girin (Örn: 192.168.17.130): ")
     hedef_ag = input("M4 için ağ adresini girin (Örn: 192.168.17.0/24): ")
     
     # Modüllerden fonksiyonları çağırıyoruz
